@@ -208,8 +208,8 @@ importers:
   .:
     dependencies:
       '@blaahaj/json':
-        specifier: link:../json
-        version: link:../json
+        specifier: ^1.1.0
+        version: 1.1.0
     devDependencies:
       '@blaahaj/std':
         specifier: 1.0.1
@@ -267,6 +267,9 @@ packages:
   '@bcoe/v8-coverage@1.0.2':
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
+
+  '@blaahaj/json@1.1.0':
+    resolution: {integrity: sha512-6kLiii084ZcXlpO8NocM88XjRUla3kE0Z//nvpaVIi2thReWfAA1Vy4tXBWg7k/kqVBb7jtWZUKtLf4HM/aSvg==}
 
   '@blaahaj/std@1.0.1':
     resolution: {integrity: sha512-m68ubKD7E11/rUd3S41VLmTrFhHVZ9bsgNqy+RfkITjNmcDCJwbKKV42Df7Ss4RGd89i89F01UFphb1nBII4YA==}
@@ -1317,6 +1320,8 @@ snapshots:
   '@babel/helper-validator-identifier@7.29.7': {}
 
   '@bcoe/v8-coverage@1.0.2': {}
+
+  '@blaahaj/json@1.1.0': {}
 
   '@blaahaj/std@1.0.1(@typescript-eslint/eslint-plugin@8.61.1(@typescript-eslint/parser@8.61.1(eslint@10.5.0)(typescript@6.0.3))(eslint@10.5.0)(typescript@6.0.3))(eslint@10.5.0)':
     dependencies:
