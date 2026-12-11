@@ -1,33 +1,31 @@
 export type Some<T> = {
+  readonly type: "@blaahaj/gotcha/Option";
+  readonly tag: "some";
   readonly value: T;
 };
 
-export type None = Record<string | number, never>;
+export type None = {
+  readonly type: "@blaahaj/gotcha/Option";
+  readonly tag: "none";
+};
 
 export type Option<T> = None | Some<T>;
 
-export const NONE = {
-  type: "option",
+export const NONE: None = {
+  type: "@blaahaj/gotcha/Option",
   tag: "none",
-} as never as None;
+};
 
 export const none = () => NONE;
 
-export const some = <T>(value: T) =>
-  ({
-    type: "option",
-    tag: "some",
-    value,
-  }) as Some<T>;
-
-const impl = <T>(x: Option<T>) =>
-  x as Option<T> & {
-    readonly type: "option";
-    readonly tag: "some" | "none";
-  };
+export const some = <T>(value: T): Some<T> => ({
+  type: "@blaahaj/gotcha/Option",
+  tag: "some",
+  value,
+});
 
 export const isNone = (thing: Option<unknown>): thing is None =>
-  impl(thing).tag === "none";
+  thing.tag === "none";
 
 export const isSome = <T>(thing: Option<T>): thing is Some<T> =>
-  impl(thing).tag === "some";
+  thing.tag === "some";
