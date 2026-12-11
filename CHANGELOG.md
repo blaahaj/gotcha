@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/blaahaj/gotcha/compare/v2.1.0...v2.2.0) (2026-12-11)
+
+
+### Features
+
+* add OSFile ([7ac25e0](https://github.com/blaahaj/gotcha/commit/7ac25e0689b624b63813cfdca0d34c39f04629d1))
+
 ## [2.1.0](https://github.com/blaahaj/gotcha/compare/v2.0.0...v2.1.0) (2026-11-22)
 
 
