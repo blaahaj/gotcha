@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1](https://github.com/blaahaj/gotcha/compare/v2.2.0...v2.2.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* use published version of @blaahaj/json ([#17](https://github.com/blaahaj/gotcha/issues/17)) ([56490a1](https://github.com/blaahaj/gotcha/commit/56490a170a0b3d66134210407af8c0f011ba19bb))
+
 ## [2.2.0](https://github.com/blaahaj/gotcha/compare/v2.1.0...v2.2.0) (2026-12-11)
 
 
