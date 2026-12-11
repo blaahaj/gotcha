@@ -1,31 +1,33 @@
-import { isFalse, isTrue } from "./util.js";
-
 export type Some<T> = {
   readonly value: T;
-  readonly isSome: () => this is Some<T>;
-  readonly isNone: () => this is never;
 };
 
-export type None = {
-  readonly isSome: () => this is never;
-  readonly isNone: () => this is None;
-};
+export type None = Record<string | number, never>;
 
 export type Option<T> = None | Some<T>;
 
-export const NONE: None = {
-  isSome: isFalse as None["isSome"],
-  isNone: isTrue as None["isNone"],
-};
+export const NONE = {
+  type: "option",
+  tag: "none",
+} as never as None;
 
 export const none = () => NONE;
 
-export const some = <T>(value: T): Some<T> => ({
-  value,
-  isSome: isTrue as Some<T>["isSome"],
-  isNone: isFalse as Some<T>["isNone"],
-});
+export const some = <T>(value: T) =>
+  ({
+    type: "option",
+    tag: "some",
+    value,
+  }) as Some<T>;
 
-export const isNone = (thing: Option<unknown>): thing is None => thing.isNone();
+const impl = <T>(x: Option<T>) =>
+  x as Option<T> & {
+    readonly type: "option";
+    readonly tag: "some" | "none";
+  };
 
-export const isSome = <T>(thing: Option<T>): thing is Some<T> => thing.isSome();
+export const isNone = (thing: Option<unknown>): thing is None =>
+  impl(thing).tag === "none";
+
+export const isSome = <T>(thing: Option<T>): thing is Some<T> =>
+  impl(thing).tag === "some";

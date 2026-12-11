@@ -20,9 +20,6 @@ describe("Result", () => {
     it("is error", () => assert(isError(v)));
     it("is not value", () => assert(!isOK(v)));
 
-    it("is error (OO)", () => assert(v.isError()));
-    it("is not value (OO)", () => assert(!v.isOK()));
-
     it("has error", () => assert.deepStrictEqual(v.error, err));
     // @ts-expect-error ErrorResult does not have a .value
     it("does not have value", () => v.value);
@@ -33,9 +30,6 @@ describe("Result", () => {
 
     it("is OK", () => assert(isOK(v)));
     it("is not error", () => assert(!isError(v)));
-
-    it("is OK (OO)", () => assert(v.isOK()));
-    it("is not error (OO)", () => assert(!v.isError()));
 
     it("has value", () => assert.deepStrictEqual(v.value, 123));
     // @ts-expect-error OKResult does not have a .error
@@ -63,32 +57,8 @@ describe("Result", () => {
         }
       });
 
-      describe("isError (OO)", () => {
-        if (r.isError()) {
-          const _l = r.error;
-          // @ts-expect-error ErrorResult does not have a .value
-          const _r = r.value;
-        } else {
-          // @ts-expect-error OKResult does not have a .error
-          const _l = r.error;
-          const _r = r.value;
-        }
-      });
-
       describe("isOK (static)", () => {
         if (isOK(r)) {
-          // @ts-expect-error OKResult does not have a .error
-          const _l = r.error;
-          const _r = r.value;
-        } else {
-          const _l = r.error;
-          // @ts-expect-error ErrorResult does not have a .value
-          const _r = r.value;
-        }
-      });
-
-      describe("isOK (OO)", () => {
-        if (r.isOK()) {
           // @ts-expect-error OKResult does not have a .error
           const _l = r.error;
           const _r = r.value;
@@ -107,7 +77,7 @@ describe("Result", () => {
     it("returns", () => {
       const result = tryToResult(() => 123);
 
-      assert(result.isOK());
+      assert(isOK(result));
       assert.deepStrictEqual(result.value, 123);
     });
 
@@ -116,7 +86,7 @@ describe("Result", () => {
         throw anError;
       });
 
-      assert(result.isError());
+      assert(isError(result));
       assert.equal(result.error, anError);
     });
   });

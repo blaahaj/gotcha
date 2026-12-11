@@ -206,6 +206,10 @@ settings:
 importers:
 
   .:
+    dependencies:
+      '@blaahaj/json':
+        specifier: link:../json
+        version: link:../json
     devDependencies:
       '@blaahaj/std':
         specifier: 1.0.1
@@ -970,6 +974,7 @@ packages:
   npm-package-json-lint-config-default@9.0.1:
     resolution: {integrity: sha512-IJ/k8rnOt38B7F5pbJpulgWzgWuFTC40U/jwyXtoG1HnKHSiDJO7Pjgn8l6xVSDgJn8CBC/aGvkZmutxCtwO6w==}
     engines: {node: '>=22.0.0', npm: '>=10.0.0'}
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
     peerDependencies:
       npm-package-json-lint: ^10.0.0
 

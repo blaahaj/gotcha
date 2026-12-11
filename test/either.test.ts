@@ -18,9 +18,6 @@ describe("Either", () => {
     it("is left", () => assert(isLeft(v)));
     it("is not right", () => assert(!isRight(v)));
 
-    it("is left (OO)", () => assert(v.isLeft()));
-    it("is not right (OO)", () => assert(!v.isRight()));
-
     it("has left", () => assert.deepStrictEqual(v.left, 123));
     // @ts-expect-error Left does not have a .right
     it("does not have right", () => v.right);
@@ -31,9 +28,6 @@ describe("Either", () => {
 
     it("is right", () => assert(isRight(v)));
     it("is not left", () => assert(!isLeft(v)));
-
-    it("is right (OO)", () => assert(v.isRight()));
-    it("is not left (OO)", () => assert(!v.isLeft()));
 
     it("has right", () => assert.deepStrictEqual(v.right, 123));
     // @ts-expect-error Right does not have a .left
@@ -49,7 +43,7 @@ describe("Either", () => {
       // @ts-expect-error Either does not have a .right
       it("does not have a right", e.right);
 
-      describe("isLeft (static)", () => {
+      describe("isLeft", () => {
         if (isLeft(e)) {
           const _l = e.left;
           // @ts-expect-error Left does not have a .right
@@ -61,32 +55,8 @@ describe("Either", () => {
         }
       });
 
-      describe("isLeft (OO)", () => {
-        if (e.isLeft()) {
-          const _l = e.left;
-          // @ts-expect-error Left does not have a .right
-          const _r = e.right;
-        } else {
-          // @ts-expect-error Right does not have a .left
-          const _l = e.left;
-          const _r = e.right;
-        }
-      });
-
-      describe("isRight (static)", () => {
+      describe("isRight", () => {
         if (isRight(e)) {
-          // @ts-expect-error Right does not have a .left
-          const _l = e.left;
-          const _r = e.right;
-        } else {
-          const _l = e.left;
-          // @ts-expect-error Left does not have a .right
-          const _r = e.right;
-        }
-      });
-
-      describe("isRight (OO)", () => {
-        if (e.isRight()) {
           // @ts-expect-error Right does not have a .left
           const _l = e.left;
           const _r = e.right;
@@ -105,7 +75,7 @@ describe("Either", () => {
     it("returns", () => {
       const either = tryToEither(() => 123);
 
-      assert(either.isRight());
+      assert(isRight(either));
       assert.deepStrictEqual(either.right, 123);
     });
 
@@ -114,7 +84,7 @@ describe("Either", () => {
         throw anError;
       });
 
-      assert(either.isLeft());
+      assert(isLeft(either));
       assert.equal(either.left, anError);
     });
   });

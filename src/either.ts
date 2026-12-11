@@ -1,39 +1,37 @@
-import { isFalse, isTrue } from "./util.js";
-
 export type Left<T> = {
   readonly left: T;
-  readonly isLeft: () => this is Left<T>;
-  readonly isRight: () => this is never;
 };
 
 export type Right<T> = {
   readonly right: T;
-  readonly isLeft: () => this is never;
-  readonly isRight: () => this is Right<T>;
 };
 
 export type Either<R, L> = Left<L> | Right<R>;
 
 export const left = <T>(value: T): Left<T> =>
   ({
+    type: "either",
     tag: "left",
     left: value,
-    isLeft: isTrue as Left<T>["isLeft"],
-    isRight: isFalse as Left<T>["isRight"],
   }) as Left<T>;
 
 export const right = <T>(value: T): Right<T> =>
   ({
+    type: "either",
     tag: "right",
     right: value,
-    isLeft: isFalse as Right<T>["isLeft"],
-    isRight: isTrue as Right<T>["isRight"],
   }) as Right<T>;
 
+const impl = <A, B>(x: Either<A, B>) =>
+  x as Either<A, B> & {
+    readonly type: "either";
+    readonly tag: "left" | "right";
+  };
+
 export const isLeft = <R, L>(either: Either<R, L>): either is Left<L> =>
-  either.isLeft();
+  impl(either).tag === "left";
 export const isRight = <R, L>(either: Either<R, L>): either is Right<R> =>
-  either.isRight();
+  impl(either).tag === "right";
 
 export const tryToEither = <T>(fn: () => T): Either<T, unknown> => {
   try {
