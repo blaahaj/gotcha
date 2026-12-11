@@ -34,7 +34,7 @@
     "test:unit": "c8 node --test --enable-source-maps './dist/test/*.test.js'"
   },
   "dependencies": {
-    "@blaahaj/json": "link:../json"
+    "@blaahaj/json": "^1.1.0"
   },
   "devDependencies": {
     "@blaahaj/std": "1.0.1",
