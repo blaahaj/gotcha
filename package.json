@@ -33,6 +33,9 @@
     "test:package-json": "npmPkgJsonLint .",
     "test:unit": "c8 node --test --enable-source-maps './dist/test/*.test.js'"
   },
+  "dependencies": {
+    "@blaahaj/json": "link:../json"
+  },
   "devDependencies": {
     "@blaahaj/std": "1.0.1",
     "@commitlint/config-conventional": "^21.0.2",

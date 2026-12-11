@@ -7,13 +7,13 @@ It's just the bare bones of FP.
 - Either
   - types: `Either`, `Left`, `Right`
   - constructors: `left`, `right`
-  - type guards: `isLeft`, `isRight`, `.isLeft()`, `.isRight()`
+  - type guards: `isLeft`, `isRight`
   - `try`/`catch` on some function: `tryToEither`
   - `promise.then(...thenToEither)`: turn a resolve/reject into an Either
 - Option
   - types: `Option`, `Some`, `None`
   - constructors: `some`, `none`
-  - type guards: `isSome`, `isNone`, `.isSome()`, `.isNone()`
+  - type guards: `isSome`, `isNone`
   - singleton: `NONE`
 - OSError
   - type `ErrnoException` — like `NodeJS.ErrnoException`, but with stronger typing of `.code`
@@ -21,7 +21,7 @@ It's just the bare bones of FP.
 - Result
   - types: `Result`, `OKResult`, `ErrorResult`
   - constructors: `ok`, `error`
-  - type guards: `isOK`, `isError`, `.isOK()`, `.isError()`
+  - type guards: `isOK`, `isError`
   - `try`/`catch` on some function: `tryToResult`
   - `promise.then(...thenToResult)`: turn a resolve/reject into a Result
 - Throw
@@ -29,3 +29,11 @@ It's just the bare bones of FP.
   - `doThrow`: `throw`, but as a function
 
 Imports are via `@blaahaj/gotcha/Either`, etc.
+
+## Also
+
+```typescript
+import { openFile, readFile } from "@blaahaj/gotcha/OSFile";
+```
+
+Like their equivalents imported from `node:fs/promises`, but (1) returns a `Result`, and (2) turns an `ENOENT` error result into an `undefined` success result.
