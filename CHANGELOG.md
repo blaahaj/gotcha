@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.2](https://github.com/blaahaj/gotcha/compare/v2.2.1...v2.2.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* undo the 'impl' work, since it made the types too loose ([#19](https://github.com/blaahaj/gotcha/issues/19)) ([e6a91bb](https://github.com/blaahaj/gotcha/commit/e6a91bbb3d6f9f021d3282412036729c6063f9fd))
+
 ## [2.2.1](https://github.com/blaahaj/gotcha/compare/v2.2.0...v2.2.1) (2026-12-11)
 
 
