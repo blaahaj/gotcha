@@ -17,7 +17,10 @@ describe("Option", () => {
 
     it("is none", () => assert(isNone(v)));
     it("is not some", () => assert(!isSome(v)));
-    it("has value", () => v.value);
+    it("does not have a value", () => {
+      // @ts-expect-error None does not have a .value
+      assert.deepStrictEqual(undefined, v.value);
+    });
   });
 
   describe("type predicates for Option", () => {
@@ -30,12 +33,14 @@ describe("Option", () => {
         if (isSome(e)) {
           const _v = e.value;
         } else {
+          // @ts-expect-error None has no .value
           const _v = e.value;
         }
       });
 
-      describe("isSome (static)", () => {
-        if (isSome(e)) {
+      describe("isNone (static)", () => {
+        if (isNone(e)) {
+          // @ts-expect-error None has no .value
           const _v = e.value;
         } else {
           const _v = e.value;

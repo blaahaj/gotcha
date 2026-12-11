@@ -1,37 +1,33 @@
 export type Left<T> = {
+  readonly type: "@blaahaj/gotcha/Either";
+  readonly tag: "left";
   readonly left: T;
 };
 
 export type Right<T> = {
+  readonly type: "@blaahaj/gotcha/Either";
+  readonly tag: "right";
   readonly right: T;
 };
 
 export type Either<R, L> = Left<L> | Right<R>;
 
-export const left = <T>(value: T): Left<T> =>
-  ({
-    type: "either",
-    tag: "left",
-    left: value,
-  }) as Left<T>;
+export const left = <T>(value: T): Left<T> => ({
+  type: "@blaahaj/gotcha/Either",
+  tag: "left",
+  left: value,
+});
 
-export const right = <T>(value: T): Right<T> =>
-  ({
-    type: "either",
-    tag: "right",
-    right: value,
-  }) as Right<T>;
-
-const impl = <A, B>(x: Either<A, B>) =>
-  x as Either<A, B> & {
-    readonly type: "either";
-    readonly tag: "left" | "right";
-  };
+export const right = <T>(value: T): Right<T> => ({
+  type: "@blaahaj/gotcha/Either",
+  tag: "right",
+  right: value,
+});
 
 export const isLeft = <R, L>(either: Either<R, L>): either is Left<L> =>
-  impl(either).tag === "left";
+  either.tag === "left";
 export const isRight = <R, L>(either: Either<R, L>): either is Right<R> =>
-  impl(either).tag === "right";
+  either.tag === "right";
 
 export const tryToEither = <T>(fn: () => T): Either<T, unknown> => {
   try {
